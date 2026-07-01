@@ -6,8 +6,8 @@ const upload = require('../middlewares/multerMiddleware');
 // ⚠️ /activity harus SEBELUM /:id biar tidak bentrok
 router.get('/activity',    verifyToken, authorizeRole('admin', 'super_admin'), ctrl.getActivity);
 
-router.get('/',            verifyToken, ctrl.getAllReports);
-router.get('/:id',         verifyToken, ctrl.getReportById);
+router.get('/',            ctrl.getAllReports);
+router.get('/:id',         ctrl.getReportById);
 router.post('/',           verifyToken, upload.single('image'), ctrl.createReport);
 router.put('/:id',         verifyToken, upload.single('image'), ctrl.updateReport);
 router.patch('/:id/status',verifyToken, authorizeRole('admin', 'super_admin'), ctrl.updateStatus);
